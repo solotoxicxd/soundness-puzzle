@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soundness Puzzle</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Ubuntu&display=swap");
+
+      body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Ubuntu", sans-serif;
+        background-color: #010101;
+        color: white;
+      }
+
+      span {
+        font-family: "Ubuntu", sans-serif;
+      }
+
+      .board-container {
+        display: grid;
+        place-items: center;
+        justify-content: center;
+        height: 100vh;
+        width: 100vw;
+      }
+
+      .sidebar {
+        display: flex;
+        justify-content: space-between;
+        justify-items: center;
+        width: 250px;
+        height: 100vh;
+        background-color: #000000;
+      }
+
+      table td {
+        text-align: center;
+        vertical-align: middle;
+        padding: 10px 0;
+      }
+
+      .number-switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+      }
+
+      .board {
+        background-color: rgb(5, 1, 49);
+        width: 500px;
+        height: 500px;
+        margin: auto;
+        position: relative;
+        border-style: solid;
+        border-width: 10px;
+        border-radius: 5px;
+        border-color: #0045ff;
+        box-shadow: 0 0 20px rgba(0, 69, 255, 0.9);
+      }
+
+      .tile {
+        display: grid;
+        place-items: center;
+      }
+
+      .number {
+        /* opacity: 0; */
+        visibility: hidden;
+        color: #ffffff;
+        font-size: 3rem;
+        -webkit-text-stroke-width: 1px;
+        -webkit-text-stroke-color: #020200;
+      }
+
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 48px;
+        height: 24px;
+      }
+
+      /* Hide default HTML checkbox */
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      /* The slider */
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        margin-left: 2px;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #7f7f7f;
+        -webkit-transition: 0.3s;
+        transition: 0.3s;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: 0.3s;
+        transition: 0.3s;
+      }
+
+      input:checked + .slider {
+        background-color: #0045ff;
+      }
+
+      input:checked + p {
+        color: black;
+      }
+
+      input:checked + .slider:before {
+        -webkit-transform: translateX(26px);
+        -ms-transform: translateX(26px);
+        transform: translateX(23px);
+      }
+
+      /* Rounded sliders */
+      .slider.round {
+        border-radius: 34px;
+      }
+
+      .slider.round:before {
+        border-radius: 50%;
+      }
+
+      .button {
+        font-size: 16px;
+        border: solid;
+        border-width: 2px;
+        background: none;
+        color: #0045ff;
+        background-color: #000000;
+        border-radius: 4px;
+        border-color: #0045ff;
+        cursor: pointer;
+        width: 100%;
+        padding: 12px 28px;
+        transition: all 0.3s ease 0s;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+      }
+
+      .large {
+        padding: 18px 44px;
+        width: fit-content;
+      }
+
+      .button:hover {
+        background-color: #0045ff;
+        color: white;
+      }
+
+      .move {
+        border-radius: 9px;
+        padding: 5px;
+        width: 50px;
+        background-color: #0045ff;
+      }
+
+      @media screen and (max-width: 760px) {
+        .container {
+          flex-direction: column-reverse;
+        }
+
+        .sidebar {
+          width: 100%;
+          height: 400px;
+        }
+      }
+      .xcom{
+        text-decoration: none;
+        color: #0045ff;
+
+      }
+      .xcom:hover{
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container" style="display: flex">
+      <div class="sidebar">
+        <div style="display: none; position: fixed">
+          <img id="art" src="" alt="puzzle image" /><a id="download"></a>
+          <input
+            id="img_file"
+            type="file"
+            accept="image/png,image/gif,image/jpeg,image/webp"
+          />
+        </div>
+        <table style="margin: auto">
+          <tbody>
+            <tr>
+                <td><h2 style="color: #0045ff;">SOUNDNESS</h2><h3>PUZZLE</h3></td>
+            </tr>
+            <tr>
+              <td>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-around;
+                    align-items: center;
+                  "
+                >
+                  <p>Moves:</p>
+                  <div class="move"><span>0</span></div>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-around;
+                    align-items: center;
+                  "
+                ></div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="number-switch">
+                  <p>Numbers</p>
+                  <label class="switch" for="checkbox">
+                    <input type="checkbox" id="checkbox" />
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <button id="shuffle-btn" class="shuffle-btn button">
+                  <span>Shuffle</span>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <button id="solve-btn" class="solve-btn button">
+                  <span>Solve</span>
+                </button>
+              </td>
+            </tr>
+            <tr>
+                <td><br><br> Made By-<br><a class="xcom" href="https://x.com/bytrizz404">Bytrizz</a></p></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="board-container">
+        <div id="board" class="board">
+          <!--populated by divs-->
+        </div>
+      </div>
+
+      <div class="image"></div>
+    </div>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="./FastPriorityQueue.js"></script>
+    <script src="./boardstate.js"></script>
+    <script src="./solver.js"></script>
+    <script src="./script.js"></script>
+    <script>
+      let uploaded_image = null; //stores the previously uploaed image
+
+      var img_file = $("#img_file"),
+        img = $("#art"),
+        size_el = $("#size"),
+        checkbox_el = $("#checkbox"),
+        file,
+        url;
+      img_file.on("change", configure);
+      size_el.on("change", configure);
+
+      checkbox_el.on("click", check);
+      function check() {
+        $("#checkbox").is(":checked")
+          ? $(".number").css("visibility", "visible")
+          : $(".number").css("visibility", "hidden");
+      }
+
+      function configure() {
+        clearAllAnimation();
+        if (!img_file.prop("files")[0] && uploaded_image) return;
+        file = img_file.prop("files")[0]
+          ? img_file.prop("files")[0]
+          : uploaded_image;
+        uploaded_image = file;
+        url = file
+          ? window.URL.createObjectURL(file)
+          : uploaded_image
+          ? window.URL.createObjectURL(uploaded_image)
+          : null;
+        size = size_el.find(":selected").val();
+        img.src = url ?? DEFAULT_IMAGE;
+        updateBoard();
+        check();
+        $("#solve-btn").prop("disabled", size > 3 ? true : false);
+      }
+    </script>
+  </body>
+</html>
